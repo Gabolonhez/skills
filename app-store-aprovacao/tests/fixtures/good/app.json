@@ -8,6 +8,7 @@
       "config": { "usesNonExemptEncryption": false },
       "infoPlist": {
         "CFBundleLocalizations": ["en", "pt-BR", "es"],
+        "UIBackgroundModes": ["remote-notification"],
         "NSCameraUsageDescription": "We use the camera so you can take a photo of your meal and save it in your diary.",
         "NSUserTrackingUsageDescription": "We use this identifier only to know which ad brought you to the app. Your data is never sold."
       },

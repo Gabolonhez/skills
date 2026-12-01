@@ -50,11 +50,12 @@ test("fixture boa: nenhum FAIL", () => {
 	assert.deepEqual(level(report, "ai-consent"), ["WARN"]); // IA com consentimento ainda pede conferência manual
 	assert.deepEqual(level(report, "ipad"), ["OK"]);
 	assert.deepEqual(level(report, "encryption"), ["OK"]); // ios.config.usesNonExemptEncryption no app.json
+	assert.deepEqual(level(report, "background-modes"), []); // remote-notification não tem checagem estática
 });
 
 test("fixture ruim: cada problema plantado vira FAIL ou WARN", () => {
 	const report = audit(fixture("bad"));
-	const expectFail = ["perm-base-lang", "perm-locales", "privacy-manifest", "ai-consent", "placeholder", "sign-in-with-apple", "account-deletion", "restore-purchases", "att"];
+	const expectFail = ["perm-base-lang", "perm-locales", "privacy-manifest", "ai-consent", "placeholder", "sign-in-with-apple", "account-deletion", "restore-purchases", "att", "background-modes"];
 	for (const id of expectFail) assert.ok(level(report, id).includes("FAIL"), `esperava FAIL em ${id}`);
 	const expectWarn = ["perm-vague", "ipad", "dose-calculator", "placeholder-soon", "paywall-legal", "http", "encryption"];
 	for (const id of expectWarn) assert.ok(level(report, id).includes("WARN"), `esperava WARN em ${id}`);

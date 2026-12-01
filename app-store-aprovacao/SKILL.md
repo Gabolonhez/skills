@@ -1,6 +1,6 @@
 ---
 name: app-store-aprovacao
-description: Prepara um app iOS para passar na review da App Store sem rejeição (e cobre o básico do Google Play). Roda uma auditoria estática do projeto, um checklist de código por guideline, um roteiro de teste no aparelho com prints, monta as notas e o vídeo para o revisor e fecha com veredito APROVADO ou BLOQUEADO. Use sempre que o usuário for enviar, submeter, publicar ou atualizar um app na App Store ou no Google Play; depois de uma rejeição (Resolution Center, "Guideline 2.1", "4.8", "5.1.1", "5.1.2", "Information Needed"); quando um build fica em "Missing Compliance" (criptografia); e quando ele adicionar IA de terceiros, funções de saúde ou remédio, assinaturas e compras, login social, exclusão de conta, permissões ou novos idiomas, mesmo que não fale em "review". Vale para qualquer app iOS; passos de Expo/React Native vêm marcados.
+description: Prepara um app iOS para passar na review da App Store sem rejeição (e cobre o básico do Google Play). Roda uma auditoria estática do projeto, um checklist de código por guideline, um roteiro de teste no aparelho com prints, monta as notas e o vídeo para o revisor e fecha com veredito APROVADO ou BLOQUEADO. Use sempre que o usuário for enviar, submeter, publicar ou atualizar um app na App Store ou no Google Play; depois de uma rejeição (Resolution Center, "Guideline 2.1", "4.8", "5.1.1", "5.1.2", "Information Needed"); quando um build fica em "Missing Compliance" (criptografia) ou volta rejeitado na 2.5.4 (background modes); e quando ele adicionar IA de terceiros, funções de saúde ou remédio, assinaturas e compras, login social, exclusão de conta, permissões ou novos idiomas, mesmo que não fale em "review". Vale para qualquer app iOS; passos de Expo/React Native vêm marcados.
 ---
 
 # Aprovação na App Store
@@ -70,6 +70,7 @@ Confira cada linha aplicável no código **e** marque o que precisa ser visto no
 | 5.1.2(i) | SDK que rastreia entre apps → `NSUserTrackingUsageDescription` e prompt do ATT antes de rastrear | `permissoes-ios.md` |
 | 2.1(a) | Nenhum placeholder alcançável ("em breve", "coming soon", lorem ipsum, tela vazia, botão sem ação, dado de teste) | catálogo |
 | 2.5.19 / 2.3.1 | Nada oculto ou dormente: o que existe no build está descrito nas Notes; flags remotas não ligam função que a review não viu | catálogo |
+| 2.5.4 | Cada modo em `UIBackgroundModes` tem uma função real que o revisor consegue ver com o app em segundo plano. `audio` só para áudio que o usuário ouve (música, aula, streaming). Sem uso, tirar o modo (no `Info.plist` versionado e no `app.json`). Com uso, vídeo no aparelho físico indo para a tela de início, nas Notes | catálogo |
 | Export compliance | `ITSAppUsesNonExemptEncryption` declarado no `Info.plist` (*Expo:* `ios.config.usesNonExemptEncryption`): `false` se o app e as bibliotecas só usam HTTPS/criptografia do sistema; `true` com documentação de exportação se há criptografia própria. Sem a chave o build trava em "Missing Compliance" | catálogo |
 
 ## Fase 3: teste no aparelho
@@ -93,6 +94,7 @@ Marque cada passo ✅ ou ❌:
 13. **Links**: Política de Privacidade, Termos e Suporte abrem e carregam.
 14. **Exclusão de conta**: logout, login, excluir conta (com conta Apple também), tentar logar de novo: a conta não existe mais.
 15. **Crash**: nenhum crash no período (Xcode Organizer, TestFlight ou ferramenta de crash).
+16. **Segundo plano** (se há `UIBackgroundModes` além de `remote-notification`): inicie a função (áudio, localização, chamada), vá para a tela de início e confirme que ela continua. Com `audio`, o som tem que continuar tocando, também no iPad. Grave esse trecho para as Notes.
 
 Bug achado: corrija, gere build novo e repita desde o passo 1.
 

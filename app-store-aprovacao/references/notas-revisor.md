@@ -26,6 +26,7 @@ Grave com a gravação de tela do iOS (Central de Controle). Sem cortes nem edi�
 6. Conteúdo pago funcionando.
 7. Ajustes: "Restaurar compras" e o caminho até "Excluir conta".
 8. Excluir a conta, confirmar e tentar logar de novo (falha).
+9. Se o app declara modo de segundo plano (`audio`, `location`, `voip`): iniciar a função, ir para a tela de início do aparelho e mostrar que ela continua (o áudio tocando, a localização atualizando). A Apple pede esse trecho no aparelho físico.
 
 ## Modelo das Notes (inglês)
 

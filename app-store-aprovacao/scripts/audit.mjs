@@ -514,6 +514,35 @@ export function audit(rootDir) {
 		add("OK", "Export compliance", "encryption", `${ENC_KEY} declarado (${enc === true ? "true: envie a documentação de exportação e preencha ITSEncryptionExportComplianceCode" : enc === false ? "false: confirme que o app e as bibliotecas só usam criptografia isenta" : "em app.config"}).`);
 	}
 
+	// --- 2.5.4: background modes declarados precisam de função real que o revisor consiga ver ---
+	const plistModes = mainPlists.flatMap(({ dict }) => (Array.isArray(dict.UIBackgroundModes) ? dict.UIBackgroundModes : []));
+	const expoModes = Array.isArray(expo?.ios?.infoPlist?.UIBackgroundModes) ? expo.ios.infoPlist.UIBackgroundModes : [];
+	const modes = [...new Set(nativeIsTruth ? plistModes : expoModes)];
+	// Sinais de uso por modo; ausência = modo provavelmente sobrando (rejeição 2.5.4).
+	const MODE_EVIDENCE = {
+		audio: /staysActiveInBackground|shouldPlayInBackground|AVAudioSessionCategoryPlayback|category: .playback|react-native-track-player|TrackPlayer|enableBackgroundPlayback/,
+		location: /startLocationUpdatesAsync|allowsBackgroundLocationUpdates|startMonitoringSignificantLocationChanges|BackgroundGeolocation/,
+		voip: /PushKit|PKPushRegistry|CallKit|CXProvider|react-native-callkeep|voip/i,
+		"bluetooth-central": /BleManager|CBCentralManager|react-native-ble/,
+		"bluetooth-peripheral": /CBPeripheralManager/,
+		fetch: /BackgroundFetch|registerTaskAsync|setMinimumBackgroundFetchInterval/,
+		processing: /BGTaskScheduler|BackgroundTask|registerTaskAsync/,
+	};
+	const PROOF_ONLY = new Set(["audio", "location", "voip"]); // a Apple pede vídeo no aparelho mostrando o uso em segundo plano
+	for (const mode of modes) {
+		const re = MODE_EVIDENCE[mode];
+		if (!re) continue; // remote-notification e outros: sem checagem estática
+		const used = anyCode(re) || re.test(depsText) || re.test(appConfigText);
+		if (!used)
+			add("FAIL", "2.5.4", "background-modes", `UIBackgroundModes declara "${mode}", mas nenhum uso em segundo plano foi encontrado no código. A Apple rejeita modo declarado sem função que o revisor consiga ver: tire o modo (no Info.plist versionado e no app.json) ou justifique.`, [
+				nativeIsTruth ? "Fonte: Info.plist versionado" : "Fonte: ios.infoPlist.UIBackgroundModes",
+			]);
+		else
+			add(PROOF_ONLY.has(mode) ? "WARN" : "OK", "2.5.4", "background-modes", PROOF_ONLY.has(mode)
+				? `UIBackgroundModes "${mode}" com uso no código. Garanta que a função funciona com o app em segundo plano e mande um vídeo num aparelho físico (indo para a tela de início) nas Notes for Review.`
+				: `UIBackgroundModes "${mode}" com uso no código.`);
+	}
+
 	return { root, results };
 }
 
