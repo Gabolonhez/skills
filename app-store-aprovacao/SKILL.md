@@ -36,6 +36,7 @@ Antes de auditar, descubra (lendo o projeto e, se faltar, perguntando):
    - Conteúdo gerado por usuário ou por IA visível a outros → 1.2
    - Público infantil → 1.3, 5.1.4
    - iPad habilitado (`supportsTablet` ou `TARGETED_DEVICE_FAMILY` com 2) → 2.4.1
+   - Categoria saturada (tracker, diário, calculadora, lanterna, horóscopo…) → 4.3: o app precisa ser posicionado pelo resultado e pelo público, não pela categoria
 4. **Rejeição anterior?** Se sim, vá também para "Depois de uma rejeição", no fim.
 
 ## Fase 1: auditoria automática
@@ -106,7 +107,8 @@ A maior parte das rejeições é 2.1 (app incompleto ou informação faltando). 
 2. **Conta demo**: assinatura premium ativa, onboarding já concluído, sem 2FA, backend de produção no ar durante toda a review, e **consentimento de IA ainda não dado** (senão o revisor nunca vê o pedido e a Apple rejeita por achar que ele não existe). Recrie ou resete a conta antes de cada envio.
 3. **Vídeo** gravado em iPhone físico (gravação de tela do iOS), começando na abertura do app e mostrando cadastro, login, exclusão de conta, conteúdo pago e, se houver IA, o pedido de permissão. O agente escreve o roteiro; o usuário grava.
 4. **Compras**: assinaturas e IAP no status "pronto para envio" e anexadas **à mesma versão**, cada uma com print de review.
-5. **App Store Connect**: App Privacy igual ao que o app e os SDKs coletam de verdade (bate com o privacy manifest); URL de privacidade e de suporte funcionando; screenshots com o app em uso (nada de só splash ou login); classificação etária respondida considerando conteúdo gerado por IA.
+5. **Primeira impressão do revisor** (relatos de devs em ligação com a Apple, não confirmados oficialmente, mas baratos de seguir): ícone, nome e screenshots são vistos antes do app e, se parecerem gerados por IA, a rejeição é rápida. Ícone com identidade própria, screenshots do app real e textos revisados por pessoa. Em categoria saturada, nome, subtítulo e primeira screenshot dizem o diferencial. No primeiro envio, um beta externo no TestFlight com testadores reais por alguns dias conta como sinal de esforço.
+6. **App Store Connect**: App Privacy igual ao que o app e os SDKs coletam de verdade (bate com o privacy manifest); URL de privacidade e de suporte funcionando; screenshots com o app em uso (nada de só splash ou login); classificação etária respondida considerando conteúdo gerado por IA.
 6. **Export compliance**: o build escolhido não está em "Missing Compliance". Se estiver, responda o questionário de criptografia no App Store Connect e ponha `ITSAppUsesNonExemptEncryption` no projeto para os próximos builds. Com criptografia não isenta, a documentação aprovada e o `ITSEncryptionExportComplianceCode` no `Info.plist`.
 
 ### Conferência no App Store Connect por CLI (opcional)
