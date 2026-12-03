@@ -109,7 +109,7 @@ A maior parte das rejeições é 2.1 (app incompleto ou informação faltando). 
 4. **Compras**: assinaturas e IAP no status "pronto para envio" e anexadas **à mesma versão**, cada uma com print de review.
 5. **Primeira impressão do revisor** (relatos de devs em ligação com a Apple, não confirmados oficialmente, mas baratos de seguir): ícone, nome e screenshots são vistos antes do app e, se parecerem gerados por IA, a rejeição é rápida. Ícone com identidade própria, screenshots do app real e textos revisados por pessoa. Em categoria saturada, nome, subtítulo e primeira screenshot dizem o diferencial. No primeiro envio, um beta externo no TestFlight com testadores reais por alguns dias conta como sinal de esforço.
 6. **App Store Connect**: App Privacy igual ao que o app e os SDKs coletam de verdade (bate com o privacy manifest); URL de privacidade e de suporte funcionando; screenshots com o app em uso (nada de só splash ou login); classificação etária respondida considerando conteúdo gerado por IA.
-6. **Export compliance**: o build escolhido não está em "Missing Compliance". Se estiver, responda o questionário de criptografia no App Store Connect e ponha `ITSAppUsesNonExemptEncryption` no projeto para os próximos builds. Com criptografia não isenta, a documentação aprovada e o `ITSEncryptionExportComplianceCode` no `Info.plist`.
+7. **Export compliance**: o build escolhido não está em "Missing Compliance". Se estiver, responda o questionário de criptografia no App Store Connect e ponha `ITSAppUsesNonExemptEncryption` no projeto para os próximos builds. Com criptografia não isenta, a documentação aprovada e o `ITSEncryptionExportComplianceCode` no `Info.plist`.
 
 ### Conferência no App Store Connect por CLI (opcional)
 
